@@ -9,9 +9,9 @@ Plain static HTML/CSS/JS. No framework, no build step, no dependencies. Upload t
 
 | URL | File | Contents |
 | --- | --- | --- |
-| `/` | `index.html` | Hero with fanned service cards, marquee ribbons, who we are, services, how we do it, AI-powered, process, clients, CTA |
+| `/` | `index.html` | Hero with fanned service cards, marquee ribbons, who we are, services, why work with us, benefits, process, clients, CTA |
 | `/services/` | `services/index.html` | All 17 services grouped into Digital Marketing, Websites & Web Apps, and Branding, with a sticky section nav |
-| `/about/` | `about/index.html` | Story, values (innovation, transparency, measurable outcomes), expertise, approach, clients |
+| `/about/` | `about/index.html` | Story, values (fresh thinking, clear communication, real results), team, results, clients |
 | `/contact/` | `contact/index.html` | Contact cards (email, phone, WhatsApp, address) and a validated enquiry form |
 | `404` | `404.html` | Branded not-found page |
 
@@ -52,7 +52,7 @@ By default, **Send message** validates the form and opens the visitor's email ap
 
 The current site has no case studies, testimonials, team photos or verified stats, so none were invented.
 Sections are ready to add them when real material is available:
-- Case studies or portfolio (project images, client, result)
+- Case studies or portfolio (project images, client, result). Until then, the hero's "Explore Our Work" button scrolls to the client logos on the home page
 - Client testimonials with names
 - Team photos and names (the current About page uses stock placeholders)
 - Real numbers (projects delivered, years in business) for the stats row
