@@ -128,14 +128,36 @@
     }
   }
 
-  /* ---------- Touch screens: show each card's highlight as it crosses the middle ---------- */
-  // Hover effects never fire on phones, so cards light up while they sit in the centre band.
-  var noHover = window.matchMedia("(hover: none)").matches;
-  if (noHover && "IntersectionObserver" in window) {
-    var activeIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { entry.target.classList.toggle("is-active", entry.isIntersecting); });
-    }, { rootMargin: "-42% 0px -42% 0px" });
-    document.querySelectorAll(".row, .step, .svc-card, .offer").forEach(function (el) { activeIO.observe(el); });
+  /* ---------- Touch screens: highlight the one card nearest the middle of the screen ---------- */
+  // Hover effects never fire on phones, so in each group (rows, steps, service cards) the card
+  // closest to the centre of the screen gets the hover look. Only one per group at a time.
+  if (window.matchMedia("(hover: none)").matches) {
+    var groups = [];
+    document.querySelectorAll(".rows, .steps, .svc-grid, .offer-grid").forEach(function (g) {
+      var items = g.querySelectorAll(":scope > .row, :scope > .step, :scope > .svc-card, :scope > .offer");
+      if (items.length) groups.push(Array.prototype.slice.call(items));
+    });
+    var activeTick = false;
+    var pickActive = function () {
+      activeTick = false;
+      var mid = window.innerHeight / 2, reach = window.innerHeight * 0.3;
+      groups.forEach(function (items) {
+        var best = null, bestDist = Infinity;
+        items.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          var dist = (r.top <= mid && r.bottom >= mid) ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+          if (dist < bestDist) { bestDist = dist; best = el; }
+        });
+        items.forEach(function (el) { el.classList.toggle("is-active", el === best && bestDist <= reach); });
+      });
+    };
+    if (groups.length) {
+      window.addEventListener("scroll", function () {
+        if (!activeTick) { activeTick = true; window.requestAnimationFrame(pickActive); }
+      }, { passive: true });
+      window.addEventListener("resize", pickActive);
+      pickActive();
+    }
   }
 
   /* ---------- Stats count up once when they come into view ---------- */
