@@ -1,0 +1,8 @@
+Fonts in this folder are Latin subsets of open-source Google Fonts, self-hosted for speed and privacy.
+
+- Anton: Copyright 2020 The Anton Project Authors
+- Instrument Sans: Copyright 2022 The Instrument Sans Project Authors
+- Instrument Serif: Copyright 2022 The Instrument Serif Project Authors
+
+All are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/
