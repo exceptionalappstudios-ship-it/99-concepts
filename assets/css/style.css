@@ -693,7 +693,7 @@ body::before {
   color: var(--text);
 }
 .stat b em { font-style: normal; color: var(--yellow); }
-.stat span { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; max-width: 26ch; }
+.stat > span { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; max-width: 26ch; }
 
 /* ==========================================================================
    Section heads
