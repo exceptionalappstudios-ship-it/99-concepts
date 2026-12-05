@@ -1562,7 +1562,7 @@ html.theme-ready body { transition: background-color 0.35s, color 0.35s; }
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 14px;
-    padding: 10px var(--gutter) 30px;
+    padding: 28px var(--gutter) 36px;
     margin-inline: calc(var(--gutter) * -1);
     scrollbar-width: none;
   }
@@ -1623,6 +1623,14 @@ html.theme-light .foot-word span { color: var(--logo-blue); }
   .hero h1 .m-br { display: inline; }
   .hero h1 .d-br { display: none; }
   .hero h1 .serif { line-height: 0.85; }
+}
+
+/* Touch screens: no hover-lift on the hero cards. A tap would leave a card
+   "hovered", raised 22px and clipped by the swipe row on phones. */
+@media (hover: none), (max-width: 860px) {
+  .fan-card:hover,
+  .js .fan.is-in .fan-card:hover { transform: translateY(var(--ty)) rotate(var(--rot)); }
+  .fan-card:active { transform: translateY(var(--ty)) rotate(var(--rot)) scale(0.98); }
 }
 
 @media (prefers-reduced-motion: reduce) {
