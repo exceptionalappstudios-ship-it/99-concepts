@@ -113,7 +113,9 @@
       var light = function () {
         var r = statement.getBoundingClientRect();
         var vh = window.innerHeight;
-        var progress = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+        // Starts lighting as the sentence enters and is fully lit by the time its last line
+        // reaches 70% of the screen height, so it never looks half-finished.
+        var progress = (vh * 0.92 - r.top) / (r.height + vh * 0.22);
         progress = Math.max(0, Math.min(1, progress));
         var count = Math.round(progress * words.length);
         for (var i = 0; i < words.length; i++) words[i].classList.toggle("on", i < count);
@@ -124,6 +126,36 @@
       }, { passive: true });
       light();
     }
+  }
+
+  /* ---------- Touch screens: show each card's highlight as it crosses the middle ---------- */
+  // Hover effects never fire on phones, so cards light up while they sit in the centre band.
+  var noHover = window.matchMedia("(hover: none)").matches;
+  if (noHover && "IntersectionObserver" in window) {
+    var activeIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { entry.target.classList.toggle("is-active", entry.isIntersecting); });
+    }, { rootMargin: "-42% 0px -42% 0px" });
+    document.querySelectorAll(".row, .step, .svc-card, .offer").forEach(function (el) { activeIO.observe(el); });
+  }
+
+  /* ---------- Stats count up once when they come into view ---------- */
+  var counters = document.querySelectorAll("[data-count]");
+  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+    var countIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countIO.unobserve(entry.target);
+        var el = entry.target, end = parseInt(el.getAttribute("data-count"), 10), start = null, dur = 1100;
+        var step = function (ts) {
+          if (start === null) start = ts;
+          var k = Math.min(1, (ts - start) / dur);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { countIO.observe(el); });
   }
 
   /* ---------- Services page: active section in sticky aside ---------- */

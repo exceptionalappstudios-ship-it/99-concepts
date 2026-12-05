@@ -191,14 +191,11 @@ home = head(HOME_T, HOME_D, "/", page_graph("/", HOME_T, HOME_D, faq=FAQ_HOME)) 
       </div>
       <div>
         <p class="statement" data-statement>Most businesses don&rsquo;t need more marketing. They need marketing that <span class="serif">works</span>. We help you figure out what that looks like, then we make it happen.</p>
-        <div class="hero-actions actions-left" data-reveal>
-          <a class="btn btn--ghost" href="/about/">Meet the Team</a>
-        </div>
       </div>
     </div>
     <div class="stats" data-reveal>
-      <div class="stat"><b>17</b><span>Services across marketing, websites and branding</span></div>
-      <div class="stat"><b>3</b><span>Areas of expertise working together on your growth</span></div>
+      <div class="stat"><b><span data-count="17">17</span></b><span>Services across marketing, websites and branding</span></div>
+      <div class="stat"><b><span data-count="3">3</span></b><span>Areas of expertise working together on your growth</span></div>
       <div class="stat"><b>1<em>.</em></b><span>Point of contact. No juggling agencies</span></div>
     </div>
   </div>

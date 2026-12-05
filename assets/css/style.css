@@ -1689,6 +1689,61 @@ html.theme-ready body { transition: background-color 0.35s, color 0.35s; }
   .fan-card:active { transform: translateY(var(--ty)) rotate(var(--rot)) scale(0.98); }
 }
 
+/* ==========================================================================
+   Motion refinements: transform / opacity / background-size only, so they stay cheap.
+   Everything here is switched off by the reduced-motion block below.
+   ========================================================================== */
+/* Touch screens: the hover highlight shows while a card crosses the middle of the screen */
+.row.is-active { color: var(--ink); }
+.row.is-active::before { transform: scaleY(1); }
+.row.is-active p { color: rgba(13, 13, 13, 0.72); }
+.row.is-active .row-n { color: var(--ink); }
+.row.is-active .row-arrow { transform: rotate(45deg); background: var(--ink); border-color: var(--ink); color: var(--yellow); }
+.step.is-active { border-color: var(--yellow); }
+.step.is-active .step-n b { color: var(--yellow); -webkit-text-stroke-color: var(--yellow); }
+.svc-card.is-active { border-color: var(--line-2); }
+.svc-card.is-active::before { opacity: 0.22; }
+.svc-card.is-active .brands .brand { color: var(--c); opacity: 1; }
+.offer.is-active { border-color: var(--yellow); }
+.offer.is-active .brands .brand { color: var(--c); opacity: 1; }
+
+/* Yellow marker under accent words sweeps in from the left when its heading appears */
+html.theme-light.js [data-reveal] .serif,
+html.theme-light.js .hero h1 .serif {
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.9s var(--ease) 0.35s;
+}
+html.theme-light.js [data-reveal].is-in .serif { background-size: 100% 100%; }
+html.theme-light.js .hero h1 .serif { animation: markerIn 0.9s var(--ease) 0.75s forwards; }
+@keyframes markerIn { to { background-size: 100% 100%; } }
+@supports selector(:has(*)) {
+  html.theme-light.js .statement .serif { background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.7s var(--ease); }
+  html.theme-light.js .statement .serif:has(.w.on) { background-size: 100% 100%; }
+}
+
+/* Block highlight ("do next", "count on") draws in */
+.js [data-reveal] .highlight::before { transform: rotate(-1.5deg) scaleX(0); transform-origin: left center; transition: transform 0.8s var(--ease) 0.3s; }
+.js [data-reveal].is-in .highlight::before { transform: rotate(-1.5deg) scaleX(1); }
+
+/* Section label line draws in */
+.js .eyebrow[data-reveal] .bar { transform: scaleX(0); transform-origin: left center; transition: transform 0.8s var(--ease) 0.2s; }
+.js .eyebrow[data-reveal].is-in .bar { transform: scaleX(1); }
+
+/* Cards in a row appear one after another (wide screens only; phones reveal them one by one anyway) */
+@media (min-width: 861px) {
+  :is(.svc-grid, .steps, .values, .offer-grid, .bento, .faq-list, .contact-cards) > [data-reveal]:nth-child(2) { --d: 0.08s; }
+  :is(.svc-grid, .steps, .values, .offer-grid, .bento, .faq-list, .contact-cards) > [data-reveal]:nth-child(3) { --d: 0.16s; }
+  :is(.svc-grid, .steps, .values, .offer-grid, .bento, .faq-list, .contact-cards) > [data-reveal]:nth-child(n+4) { --d: 0.24s; }
+}
+
+/* Count-up numbers keep a steady width */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* FAQ answer eases in when opened */
+.faq-item[open] .faq-a { animation: faqIn 0.45s var(--ease); }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -1698,6 +1753,9 @@ html.theme-ready body { transition: background-color 0.35s, color 0.35s; }
   }
   .marquee-track { animation: none; }
   .js [data-reveal], .js .hero [data-hero] { opacity: 1; transform: none; }
+  html.theme-light.js .serif { background-size: 100% 100% !important; animation: none !important; }
+  .js [data-reveal] .highlight::before { transform: rotate(-1.5deg) !important; }
+  .js .eyebrow[data-reveal] .bar { transform: none !important; }
 }
 
 .actions-left { justify-content: flex-start; }
