@@ -10,7 +10,7 @@ Plain static HTML/CSS/JS. No framework, no build step, no dependencies. Upload t
 | URL | File | Contents |
 | --- | --- | --- |
 | `/` | `index.html` | Hero with fanned service cards, marquee ribbons, who we are, services, how we do it, AI-powered, process, clients, CTA |
-| `/services/` | `services/index.html` | All 15 services grouped into Digital Marketing, Web, and Branding, with a sticky section nav |
+| `/services/` | `services/index.html` | All 17 services grouped into Digital Marketing, Websites & Web Apps, and Branding, with a sticky section nav |
 | `/about/` | `about/index.html` | Story, values (innovation, transparency, measurable outcomes), expertise, approach, clients |
 | `/contact/` | `contact/index.html` | Contact cards (email, phone, WhatsApp, address) and a validated enquiry form |
 | `404` | `404.html` | Branded not-found page |

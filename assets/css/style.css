@@ -1369,6 +1369,66 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .js .fan.is-in .fan-card:hover { transform: translateY(calc(var(--ty) - 22px)) rotate(var(--rot)); transition-delay: 0s; }
 
 /* ==========================================================================
+   Platform logos (Google, Meta, ...) — muted by default, brand colour on hover
+   ========================================================================== */
+.b-google { --c: #4285f4; }
+.b-gads { --c: #4285f4; }
+.b-gmaps { --c: #34a853; }
+.b-gsc { --c: #458cf5; }
+.b-ga { --c: #e37400; }
+.b-meta { --c: #0081fb; }
+.b-fb { --c: #0866ff; }
+.b-ig { --c: #ff0069; }
+.b-yt { --c: #ff0000; }
+
+.brands { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brands .brand {
+  width: 18px; height: 18px;
+  color: var(--dim);
+  opacity: 0.8;
+  transition: color 0.35s, opacity 0.35s, transform 0.35s var(--ease);
+}
+.brands-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-right: 2px;
+}
+.offer:hover .brands .brand,
+.svc-card:hover .brands .brand { color: var(--c); opacity: 1; }
+.offer:hover .brands .brand:hover,
+.svc-card:hover .brands .brand:hover { transform: translateY(-2px); }
+.svc-card .brands { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line-2); }
+
+/* Logo chips on the hero cards */
+.brand-chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0d0d0d;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+}
+.brand-chip .brand { width: 14px; height: 14px; color: var(--c); }
+
+/* Service label above benefit headline (services page) */
+.offer .o-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
    Light theme  (html.theme-light — set by assets/js/boot.js)
    ========================================================================== */
 html.theme-light {
