@@ -292,7 +292,7 @@ home = head(HOME_T, HOME_D, "/", page_graph("/", HOME_T, HOME_D, faq=FAQ_HOME)) 
 {faq_section(FAQ_HOME, "07", 'Your questions,<br><span class="serif text-yellow">answered</span>.', "faq")}
 
 <!-- ============ CTA ============ -->
-{cta('Ready for more <span class="serif">customers</span>?', "Let&rsquo;s talk about your business, your goals and how we can help you get there.")}
+{cta('Ready to <span class="serif">launch</span>?', "Let&rsquo;s talk about your business, your goals and how we can help you get there.")}
 </main>
 ''' + footer()
 write("index.html", home)
