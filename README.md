@@ -26,8 +26,15 @@ Plain static HTML/CSS/JS. No framework, no build step, no dependencies. Upload t
 1. Upload everything in this folder to the site's web root (`public_html` on Hostinger or cPanel).
 2. `.htaccess` adds HTTPS/www redirects, security headers, caching, compression, the 404 page,
    and 301 redirects from the old WordPress URLs (`/what-we-do/` and `/about-us/`).
-3. Pages use root-relative links (`/assets/...`), so preview them through a server, not by double-clicking the files:
+3. Links are relative, so the site works at a domain root or in a subfolder. Preview it locally with
    `python3 -m http.server 8000`, then open http://localhost:8000.
+
+### GitHub Pages
+
+The site works as a GitHub Pages project site at `https://exceptionalappstudios-ship-it.github.io/99-concepts/`.
+In the repo, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then
+pick the branch this site lives on and the `/ (root)` folder. `.nojekyll` makes Pages serve the files as they are.
+`404.html` uses absolute `/99-concepts/` paths. If the site moves to its own domain, change them to `/`.
 
 ## Contact form
 
