@@ -338,6 +338,13 @@ body::before {
   margin-top: 4px;
 }
 
+/* Brand logo (original 99 Concepts artwork) */
+.logo-img { display: block; height: 56px; width: auto; transition: transform 0.4s var(--ease); }
+.logo:hover .logo-img { transform: scale(1.03); }
+.site-header.is-scrolled .logo-img { height: 46px; }
+.logo--footer .logo-img { height: 64px; }
+@media (max-width: 560px) { .logo-img { height: 42px; } }
+
 .nav {
   display: flex;
   align-items: center;
