@@ -36,10 +36,18 @@
   --yellow: #ffd60a;
   --yellow-2: #ffe55c;
   --ink: #0d0d0d;
-  --violet: #8b6cff;
-  --pink: #ff6b9a;
-  --teal: #34d3b0;
-  --blue: #4c7dff;
+  /* Secondary colours taken from the 99 Concepts logo */
+  --logo-indigo: #373191;
+  --logo-blue: #0071bb;
+  --logo-green: #39b695;
+  --logo-magenta: #b2188d;
+  --logo-red: #ec3c28;
+  --logo-yellow: #e3c61e;
+  --violet: #6a62e0;
+  --pink: #d23aa6;
+  --teal: #39b695;
+  --blue: #1a86d4;
+  --brand-grad: linear-gradient(90deg, #373191, #0071bb 20%, #39b695 40%, #e3c61e 60%, #ec3c28 80%, #b2188d);
   --orange: #ff8a3d;
 
   /* Type */
@@ -451,8 +459,8 @@ body::before {
 }
 .hero-inner { position: relative; }
 .hero h1 { margin-top: 28px; font-size: clamp(54px, 9.4vw, 146px); }
+.hero h1 .m-br { display: none; }
 .hero { padding-bottom: 36px; }
-.hero h1 .line { display: block; }
 .hero h1 .serif {
   font-size: 1.08em;
   line-height: 0.8;
@@ -488,7 +496,7 @@ body::before {
 .chip-float--a { left: 0; top: 330px; color: var(--teal); }
 .chip-float--a span { background: var(--teal); }
 .chip-float--b { right: 1%; top: 470px; color: var(--pink); animation-delay: -2s; }
-.chip-float--b span { background: var(--pink); }
+.chip-float--b span { background: var(--pink); color: #fff; }
 .chip-float--c { left: 6%; top: 640px; color: var(--violet); animation-delay: -4s; }
 .chip-float--c span { background: var(--violet); color: #fff; }
 .chip-float--d { right: 4%; top: 60px; color: var(--yellow); animation-delay: -1s; }
@@ -543,11 +551,11 @@ body::before {
   width: 92%;
   transform: translateX(-50%);
 }
-.fan-card:nth-child(1) { --rot: -14deg; --ty: 70px; background: linear-gradient(160deg, #a58cff, #6a4bf0); z-index: 1; color: #fff; }
-.fan-card:nth-child(2) { --rot: -7deg; --ty: 22px; background: linear-gradient(160deg, #ff8fb3, #ff4f86); z-index: 2; }
+.fan-card:nth-child(1) { --rot: -14deg; --ty: 70px; background: linear-gradient(160deg, #6a62e0, #373191); z-index: 1; color: #fff; }
+.fan-card:nth-child(2) { --rot: -7deg; --ty: 22px; background: linear-gradient(160deg, #e04fb4, #b2188d); z-index: 2; color: #fff; }
 .fan-card:nth-child(3) { --rot: 0deg; --ty: 0px; background: linear-gradient(160deg, #ffe55c, #ffc800); z-index: 4; }
-.fan-card:nth-child(4) { --rot: 7deg; --ty: 22px; background: linear-gradient(160deg, #5ff0c9, #1fbf98); z-index: 3; }
-.fan-card:nth-child(5) { --rot: 14deg; --ty: 70px; background: linear-gradient(160deg, #78a0ff, #3a64f0); z-index: 1; color: #fff; }
+.fan-card:nth-child(4) { --rot: 7deg; --ty: 22px; background: linear-gradient(160deg, #6fdcb8, #39b695); z-index: 3; }
+.fan-card:nth-child(5) { --rot: 14deg; --ty: 70px; background: linear-gradient(160deg, #2b9be6, #0071bb); z-index: 1; color: #fff; }
 
 .fan-card .badge {
   position: relative;
@@ -1212,9 +1220,9 @@ body::before {
 .value p { font-size: 16.5px; color: rgba(13, 13, 13, 0.75); max-width: 32ch; }
 .value .v-ico { width: 64px; height: 64px; }
 .value--y { background: var(--yellow); }
-.value--v { background: var(--violet); color: #fff; }
+.value--v { background: var(--logo-blue); color: #fff; }
 .value--v p { color: rgba(255, 255, 255, 0.82); }
-.value--t { background: var(--teal); }
+.value--t { background: var(--logo-green); }
 
 .split {
   display: grid;
@@ -1573,6 +1581,48 @@ html.theme-ready body { transition: background-color 0.35s, color 0.35s; }
   .bento .tile--a, .bento .tile--b { grid-column: span 12; }
   .logo-card:nth-child(n) { margin-top: 0; }
   .hero-actions .btn { width: 100%; justify-content: space-between; }
+}
+
+/* Logo colour stripe: a thin spectrum line taken from the logo */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--brand-grad);
+}
+.site-footer { position: relative; }
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: min(var(--wrap), calc(100% - 2 * var(--gutter)));
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--brand-grad);
+  opacity: 0.6;
+}
+.pill .dot { background: conic-gradient(#373191, #0071bb, #39b695, #e3c61e, #ec3c28, #b2188d, #373191); }
+.foot-word span { color: var(--logo-blue); }
+html.theme-light .foot-word span { color: var(--logo-blue); }
+.hero::before {
+  /* soft secondary glows in logo blue and magenta behind the hero */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(420px 320px at 8% 30%, rgba(0, 113, 187, 0.14), transparent 70%),
+    radial-gradient(420px 320px at 92% 40%, rgba(178, 24, 141, 0.12), transparent 70%);
+}
+
+/* Mobile headline: three balanced lines, set large */
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(44px, 17vw, 78px); line-height: 0.9; white-space: nowrap; }
+  .hero h1 .m-br { display: inline; }
+  .hero h1 .d-br { display: none; }
+  .hero h1 .serif { line-height: 0.85; }
 }
 
 @media (prefers-reduced-motion: reduce) {
