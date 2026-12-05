@@ -1067,7 +1067,7 @@ body::before {
 .foot-grid li + li { margin-top: 10px; }
 .foot-grid a { color: var(--muted); transition: color 0.2s; }
 .foot-grid a:hover { color: var(--accent-text); }
-.foot-about p { color: var(--muted); margin-top: 20px; max-width: 34ch; }
+.foot-about p { color: var(--muted); max-width: 34ch; }
 .socials { display: flex; gap: 10px; margin-top: 24px; }
 .socials a {
   display: grid;
@@ -1081,21 +1081,6 @@ body::before {
 .socials a:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
 .socials svg { width: 18px; height: 18px; }
 
-.foot-word {
-  font-family: var(--f-display);
-  text-transform: uppercase;
-  font-size: clamp(64px, 16.5vw, 300px);
-  line-height: 0.8;
-  letter-spacing: -0.01em;
-  text-align: center;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--stroke);
-  margin-top: 40px;
-  margin-bottom: -0.12em;
-  user-select: none;
-}
-.foot-word span { color: var(--yellow); -webkit-text-stroke: 0; }
 .foot-bottom {
   display: flex;
   justify-content: space-between;
@@ -1108,6 +1093,19 @@ body::before {
   z-index: 1;
   background: var(--bg);
 }
+
+/* Footer: the real logo, shown large but no wider than its source file (413px) */
+.foot-logo {
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 48px);
+}
+.foot-logo img {
+  width: clamp(240px, 34vw, 413px);
+  height: auto;
+  transition: transform 0.5s var(--ease);
+}
+.foot-logo a:hover img { transform: scale(1.03); }
 
 /* ==========================================================================
    Inner page hero
@@ -1494,7 +1492,6 @@ html.theme-light .svc-card { box-shadow: 0 1px 0 rgba(13, 13, 13, 0.04); }
 html.theme-light .svc-card:hover { box-shadow: 0 24px 48px -28px rgba(20, 20, 50, 0.35); }
 html.theme-light .stat b em { color: var(--accent-text); }
 html.theme-light .nf .h-xxl { color: var(--text); }
-html.theme-light .foot-word span { color: var(--text); }
 html.theme-light .chip-float--d svg { color: #c9a300; }
 html.theme-light .mobile-menu { background: var(--bg); }
 
@@ -1603,8 +1600,6 @@ html.theme-ready body { transition: background-color 0.35s, color 0.35s; }
   opacity: 0.6;
 }
 .pill .dot { background: conic-gradient(#373191, #0071bb, #39b695, #e3c61e, #ec3c28, #b2188d, #373191); }
-.foot-word span { color: var(--logo-blue); }
-html.theme-light .foot-word span { color: var(--logo-blue); }
 .hero::before {
   /* soft secondary glows in logo blue and magenta behind the hero */
   content: "";
