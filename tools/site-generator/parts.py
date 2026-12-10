@@ -61,6 +61,14 @@ def plain(s):
     """HTML fragment -> plain text for meta tags and JSON-LD."""
     return _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", "", s))).strip()
 
+# Vadodara is the primary market; entity links help search and AI engines resolve the place unambiguously.
+AREA_SERVED = [
+    {"@type": "City", "name": "Vadodara", "sameAs": "https://en.wikipedia.org/wiki/Vadodara"},
+    {"@type": "State", "name": "Gujarat", "sameAs": "https://en.wikipedia.org/wiki/Gujarat"},
+    {"@type": "Country", "name": "India"},
+]
+MAPS = "https://www.google.com/maps/search/?api=1&query=99+Concepts+Alkapuri+Vadodara"
+
 def org_node():
     return {
         "@type": "ProfessionalService",
@@ -68,15 +76,16 @@ def org_node():
         "name": "99 Concepts",
         "alternateName": "99concepts",
         "slogan": "The Branding Solution Hub",
-        "description": "Creative agency in Alkapuri, Vadodara, Gujarat, offering branding, websites and web apps, SEO, local SEO, Google Ads, Meta Ads and social media marketing.",
+        "description": "Branding and digital marketing agency in Alkapuri, Vadodara, Gujarat. Websites and web apps, SEO and local SEO, Google Ads, Meta Ads, social media marketing and branding for businesses in Vadodara.",
         "url": SITE + "/",
-        "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/99-concepts-logo.png", "width": 413, "height": 130},
+        "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/icon-512.png", "width": 512, "height": 512},
         "image": OG_IMG,
         "email": EMAIL,
         "telephone": PHONE_TEL,
         "address": {"@type": "PostalAddress", "streetAddress": "Alkapuri", "addressLocality": "Vadodara",
                     "addressRegion": "Gujarat", "addressCountry": "IN"},
-        "areaServed": [{"@type": "City", "name": "Vadodara"}, {"@type": "State", "name": "Gujarat"}, {"@type": "Country", "name": "India"}],
+        "areaServed": AREA_SERVED,
+        "hasMap": MAPS,
         "knowsAbout": ["Branding", "Brand identity", "Logo design", "Website design", "Web development", "Web applications",
                        "E-commerce websites", "Search engine optimisation", "Local SEO", "Google Business Profile",
                        "Google Ads", "Meta Ads", "Social media marketing", "Marketing strategy"],
@@ -124,6 +133,8 @@ def head(title, desc, path, extra="", robots="index, follow, max-image-preview:l
 <meta name="theme-color" content="#f7f7f3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
+<meta name="geo.region" content="IN-GJ">
+<meta name="geo.placename" content="Vadodara">
 <meta property="og:site_name" content="99 Concepts">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -149,6 +160,13 @@ def head(title, desc, path, extra="", robots="index, follow, max-image-preview:l
 <a class="skip-link" href="#main">Skip to content</a>
 '''
 
+def logo_inner(lazy=False):
+    """The original painted head plus "99 Concepts" set as live text (crisp, follows light/dark theme)."""
+    ld = ' loading="lazy" decoding="async"' if lazy else ''
+    return (f'<img class="logo-head" src="/assets/img/99-concepts-head.webp" alt="" width="154" height="230"{ld}>'
+            '<span class="logo-type" aria-hidden="true"><span class="logo-name"><b>99</b>Concepts</span>'
+            '<span class="logo-tag">The Branding Solution Hub</span></span>')
+
 NAV = [("Home", "/", "index"), ("Services", "/services/", "services"), ("About", "/about/", "about"), ("Contact", "/contact/", "contact")]
 
 def header(active):
@@ -156,7 +174,7 @@ def header(active):
     mlinks = "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{n}<small>0{i+1}</small></a>' for i, (n, h, k) in enumerate(NAV))
     return f'''<header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="99 Concepts — home"><img class="logo-img" src="/assets/img/99-concepts-logo.webp" alt="99 Concepts — The Branding Solution Hub" width="413" height="130"></a>
+    <a class="logo" href="/" aria-label="99 Concepts, The Branding Solution Hub: home">{logo_inner()}</a>
     <nav class="nav" aria-label="Primary">{links}</nav>
     <div class="header-cta">
       <a class="tel" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
@@ -240,7 +258,7 @@ def footer():
       </div>
     </div>
   </div>
-  <div class="foot-logo"><a href="/" aria-label="99 Concepts — back to home"><img src="/assets/img/99-concepts-logo.webp" alt="99 Concepts — The Branding Solution Hub" width="413" height="130" loading="lazy" decoding="async"></a></div>
+  <div class="foot-logo"><a class="logo" href="/" aria-label="99 Concepts: back to home">{logo_inner(lazy=True)}</a></div>
   <div class="foot-bottom wrap">
     <span>&copy; <span data-year>2026</span> 99 Concepts. All rights reserved.</span>
   </div>

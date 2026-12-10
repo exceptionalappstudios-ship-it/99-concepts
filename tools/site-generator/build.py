@@ -24,10 +24,16 @@ FAQ_HOME = [
    'Yes. We build business websites, landing pages and online stores, plus custom web apps such as customer portals, booking systems and dashboards. Everything we build works on phones, tablets and desktops.'),
   ("I&rsquo;m not sure which service I need. Can you help?",
    'Yes. Tell us what you want to achieve and we&rsquo;ll suggest the right mix. You don&rsquo;t need to know the answer before you talk to us.'),
+  ("Can I meet your team in person in Vadodara?",
+   'Yes. Our office is in Alkapuri, Vadodara. Call or WhatsApp us to set a time, and we&rsquo;ll sit down with you to talk through your business and goals.'),
   ("How do I get started?",
    'Book a free call or send us a message through our <a href="/contact/">contact form</a>. We&rsquo;ll get back to you within one business day. From there we follow four steps: discover, strategise, create and grow.'),
 ]
 FAQ_SERVICES = [
+  ("Do you offer SEO services in Vadodara?",
+   'Yes. We help businesses in Vadodara rank higher on Google, show up on Google Maps and in &ldquo;near me&rdquo; searches, and turn that visibility into calls and enquiries. That includes setting up and managing your Google Business Profile.'),
+  ("Do you build websites for businesses in Vadodara?",
+   'Yes. We design and build business websites, landing pages, online stores and custom web apps for Vadodara businesses, all made to load fast and work on every screen. <a href="/contact/">Tell us about your project</a>.'),
   ("What is local SEO, and do I need it?",
    'Local SEO helps your business show up when people nearby search for what you offer, for example on Google Maps or in &ldquo;near me&rdquo; searches. If most of your customers are in and around your city, it&rsquo;s usually one of the best places to start.'),
   ("What&rsquo;s the difference between SEO and Google Ads?",
@@ -54,6 +60,34 @@ def faq_section(items, num, title_html, sid):
     </div>
     <div class="faq-list">
 {qa}
+    </div>
+  </div>
+</section>'''
+
+# ---------------------------------------------------------------- LOCAL (Vadodara)
+LOCAL_LINKS = [
+  ("/services/#digital-marketing", "Digital marketing in Vadodara"),
+  ("/services/#digital-marketing", "SEO &amp; local SEO in Vadodara"),
+  ("/services/#digital-marketing", "Google &amp; Meta Ads in Vadodara"),
+  ("/services/#web", "Website development in Vadodara"),
+  ("/services/#web", "Web apps &amp; e-commerce in Vadodara"),
+  ("/services/#branding", "Branding &amp; logo design in Vadodara"),
+]
+def local_section(num):
+    links = "".join(f'<a class="tag local-link" href="{h}">{t}</a>' for h, t in LOCAL_LINKS)
+    return f'''<section class="section section--tight" id="vadodara" aria-labelledby="local-title">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-reveal><span class="num">{num}</span><span class="bar"></span>Local team</span>
+      <h2 class="display h-lg" id="local-title" data-reveal>Based in <span class="serif text-yellow">Vadodara</span>.<br>Here when you need us.</h2>
+      <p class="lead split-lead" data-reveal>Our team works from Alkapuri, Vadodara. Meet us in person, call or message us on WhatsApp, whichever is easiest for you.</p>
+      <div class="chip-cloud local-links" data-reveal>{links}</div>
+    </div>
+    <div class="contact-cards" data-reveal>
+      <a class="c-card" href="{MAPS}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['pin']}</span><span><small>Visit Us</small><strong>Alkapuri, Vadodara, Gujarat</strong></span></a>
+      <a class="c-card" href="tel:{PHONE_TEL}"><span class="c-ico">{I['phone']}</span><span><small>Call Us</small><strong>{PHONE_DISPLAY}</strong></span></a>
+      <a class="c-card" href="{WA}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['whatsapp']}</span><span><small>WhatsApp</small><strong>Chat with our team</strong></span></a>
+      <a class="c-card" href="mailto:{EMAIL}"><span class="c-ico">{I['mail']}</span><span><small>Email Us</small><strong>{EMAIL}</strong></span></a>
     </div>
   </div>
 </section>'''
@@ -154,7 +188,7 @@ home = head(HOME_T, HOME_D, "/", page_graph("/", HOME_T, HOME_D, faq=FAQ_HOME)) 
     <span class="chip-float chip-float--c" aria-hidden="true">{CURSOR}<span>Meta Ads</span></span>
     <span class="chip-float chip-float--d" aria-hidden="true">{CURSOR}<span>Web Apps</span></span>
 
-    <span class="pill" data-hero><span class="dot"></span>Creative Agency <span class="tag">Vadodara</span></span>
+    <span class="pill" data-hero><span class="dot"></span>Digital Marketing Agency <span class="tag">Vadodara</span></span>
     <h1 class="display h-xxl" id="hero-title" data-hero>
       We build<br class="m-br"> brands<br class="d-br"> that<br class="m-br">
       <span class="serif">grow</span> online.
@@ -288,8 +322,11 @@ home = head(HOME_T, HOME_D, "/", page_graph("/", HOME_T, HOME_D, faq=FAQ_HOME)) 
 <!-- ============ CLIENTS ============ -->
 {clients_section("06")}
 
+<!-- ============ LOCAL ============ -->
+{local_section("07")}
+
 <!-- ============ FAQ ============ -->
-{faq_section(FAQ_HOME, "07", 'Your questions,<br><span class="serif text-yellow">answered</span>.', "faq")}
+{faq_section(FAQ_HOME, "08", 'Your questions,<br><span class="serif text-yellow">answered</span>.', "faq")}
 
 <!-- ============ CTA ============ -->
 {cta('Ready to <span class="serif">launch</span>?', "Let&rsquo;s talk about your business, your goals and how we can help you get there.")}
@@ -355,7 +392,7 @@ SVC_T = "SEO, Ads, Websites &amp; Branding in Vadodara | 99 Concepts"
 SVC_D = "SEO, local SEO, Google &amp; Meta ads, websites, web apps, e-commerce and branding from 99 Concepts in Vadodara. Get found and turn visitors into customers."
 SERVICE_NODES = [{"@type": "Service", "@id": SITE + f"/services/#{anchor}-{j+1}", "name": plain(o[1]),
                   "serviceType": plain(o[1]), "category": plain(name), "description": plain(o[3]),
-                  "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "India"},
+                  "provider": {"@id": ORG_ID}, "areaServed": AREA_SERVED,
                   "url": SITE + f"/services/#{anchor}"}
                  for anchor, n, name, h, lead, offers in DISC for j, o in enumerate(offers)]
 services = head(SVC_T, SVC_D, "/services/", page_graph("/services/", SVC_T, SVC_D, crumb="Services", faq=FAQ_SERVICES, extra=SERVICE_NODES)) + header("services") + f'''<main id="main">
@@ -435,6 +472,7 @@ about = head(ABOUT_T, ABOUT_D, "/about/", page_graph("/about/", ABOUT_T, ABOUT_D
     <div class="prose" data-reveal>
       <p>We bring strategy, design, marketing and technology together to help businesses get noticed, reach more people and turn opportunities into customers.</p>
       <p>We believe good work should look great <strong>and</strong> deliver real results. That&rsquo;s why we focus on understanding your business before recommending what it needs.</p>
+      <p>Our team is based in Alkapuri, Vadodara, so you can always meet the people working on your business.</p>
     </div>
   </div>
 </section>
@@ -516,7 +554,7 @@ contact = head(CONTACT_T, CONTACT_D, "/contact/", page_graph("/contact/", CONTAC
           <a class="c-card" href="mailto:{EMAIL}"><span class="c-ico">{I['mail']}</span><span><small>Email Us</small><strong>{EMAIL}</strong></span></a>
           <a class="c-card" href="tel:{PHONE_TEL}"><span class="c-ico">{I['phone']}</span><span><small>Call Us</small><strong>{PHONE_DISPLAY}</strong></span></a>
           <a class="c-card" href="{WA}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['whatsapp']}</span><span><small>WhatsApp</small><strong>Chat with our team</strong></span></a>
-          <div class="c-card"><span class="c-ico">{I['pin']}</span><span><small>Visit Us</small><strong>Alkapuri, Vadodara, Gujarat</strong></span></div>
+          <a class="c-card" href="{MAPS}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['pin']}</span><span><small>Visit Us</small><strong>Alkapuri, Vadodara, Gujarat</strong></span></a>
         </div>
         <div class="socials" data-reveal>
           {ext(FB, "99 Concepts on Facebook (opens in a new tab)", I['facebook'])}
@@ -632,6 +670,9 @@ write("llms.txt", f'''# 99 Concepts
 
 > 99 Concepts is a creative agency in Alkapuri, Vadodara, Gujarat, India. It helps businesses grow online with branding, websites and web apps, and digital marketing (SEO, local SEO, Google Ads, Meta Ads and social media).
 
+## Service area
+Based in Alkapuri, Vadodara, Gujarat, India. Meetings in person at the Vadodara office, or by phone and WhatsApp.
+
 ## Contact
 - Phone: {PHONE_DISPLAY}
 - Email: {EMAIL}
@@ -654,4 +695,33 @@ write("llms.txt", f'''# 99 Concepts
 ## Frequently asked questions
 {chr(10).join(f"### {plain(q)}{chr(10)}{plain(a)}{chr(10)}" for q, a in FAQ_HOME + FAQ_SERVICES)}
 ''')
+# ---------------------------------------------------------------- CLOUDFLARE PAGES
+# www.99concepts.in is served by Cloudflare Pages, which reads these two files.
+write("_redirects", """# Old WordPress addresses -> new pages (permanent)
+/what-we-do /services/ 301
+/what-we-do/ /services/ 301
+/about-us /about/ 301
+/about-us/ /about/ 301
+/case-studies /#clients 301
+/case-studies/ /#clients 301
+""")
+write("_headers", f"""/*
+  Content-Security-Policy: {CSP}; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# CSS and JS are linked with a ?v= content hash, so they can be cached for a long time
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+""")
 print("built")

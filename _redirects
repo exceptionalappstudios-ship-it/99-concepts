@@ -1,0 +1,7 @@
+# Old WordPress addresses -> new pages (permanent)
+/what-we-do /services/ 301
+/what-we-do/ /services/ 301
+/about-us /about/ 301
+/about-us/ /about/ 301
+/case-studies /#clients 301
+/case-studies/ /#clients 301

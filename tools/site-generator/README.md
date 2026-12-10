@@ -13,11 +13,13 @@ python3 tools/site-generator/build.py && python3 tools/site-generator/post.py
 - `post.py`: turns links into relative paths so the site works in a subfolder
 - `brands.json`: platform logos (Simple Icons, CC0)
 
-`404.html` needs absolute paths. They default to `/99-concepts/` for GitHub Pages. Once the site is served
-from its own domain, rebuild with:
+`404.html` needs absolute paths. They default to `/` (the site lives at the root of www.99concepts.in). For the
+github.io copy in a subfolder, rebuild with:
 
 ```bash
-PAGES_BASE=/ python3 tools/site-generator/post.py
+PAGES_BASE=/99-concepts/ python3 tools/site-generator/post.py
 ```
 
-(run `build.py` first, as above). CSS and JavaScript in `assets/` are edited directly.
+(run `build.py` first, as above). `post.py` also stamps CSS/JS links with a `?v=` content hash. CSS and JavaScript in
+`assets/` are edited directly; rebuild after changing them so the hashes update. `build.py` also writes `_redirects` and
+`_headers` for Cloudflare Pages.
