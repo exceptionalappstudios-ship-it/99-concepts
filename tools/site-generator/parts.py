@@ -43,8 +43,10 @@ FB = "https://www.facebook.com/99concepts.in"
 IG = "https://www.instagram.com/99concepts.in/"
 SITE = "https://www.99concepts.in"
 
-CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
-       "connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; "
+# Cloudflare Web Analytics (enabled on the Cloudflare Pages project) is the only third party allowed.
+CSP = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; "
+       "img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; "
+       "object-src 'none'; manifest-src 'self'; "
        "upgrade-insecure-requests")
 
 def ext(href, label, inner, cls=""):
