@@ -12,28 +12,19 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* ---------- Theme toggle (light / dark) ---------- */
+  /* ---------- Theme: follow the device's light / dark setting ---------- */
   var root = document.documentElement;
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  function currentTheme() { return root.classList.contains("theme-dark") ? "dark" : "light"; }
-  function applyTheme(t) {
+  var darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function applyTheme(dark) {
     root.classList.remove("theme-light", "theme-dark");
-    root.classList.add("theme-" + t);
-    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#0a0a0b" : "#f7f7f3");
-    document.querySelectorAll(".theme-toggle").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(t === "dark"));
-      b.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
-    });
+    root.classList.add(dark ? "theme-dark" : "theme-light");
   }
-  applyTheme(currentTheme());
   window.requestAnimationFrame(function () { root.classList.add("theme-ready"); });
-  document.querySelectorAll(".theme-toggle").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try { window.localStorage.setItem("99c-theme", next); } catch (e) { /* not persisted */ }
-    });
-  });
+  if (darkQuery) {
+    var onSchemeChange = function (e) { applyTheme(e.matches); };
+    if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSchemeChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSchemeChange);
+  }
 
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".menu-toggle");

@@ -1470,7 +1470,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 }
 
 /* ==========================================================================
-   Light theme  (html.theme-light — set by assets/js/boot.js)
+   Light theme  (html.theme-light — set by assets/js/boot.js from the device setting)
    ========================================================================== */
 html.theme-light {
   color-scheme: light;
@@ -1522,26 +1522,6 @@ html.theme-light .stat b em { color: var(--accent-text); }
 html.theme-light .nf .h-xxl { color: var(--text); }
 html.theme-light .chip-float--d svg { color: #c9a300; }
 html.theme-light .mobile-menu { background: var(--bg); }
-
-/* Theme toggle */
-.theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 44px; height: 44px;
-  border: 1px solid var(--line-2);
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--text);
-  cursor: pointer;
-  transition: background 0.25s, border-color 0.25s, transform 0.4s var(--ease);
-}
-.theme-toggle:hover { border-color: var(--text); transform: rotate(20deg); }
-.theme-toggle svg { width: 20px; height: 20px; }
-.theme-toggle .i-sun { display: none; }
-html.theme-dark .theme-toggle .i-sun,
-html:not(.theme-light) .theme-toggle .i-sun { display: block; }
-html:not(.theme-light) .theme-toggle .i-moon { display: none; }
-html.theme-light .theme-toggle .i-moon { display: block; }
 
 /* Smooth swap between themes (only after first paint) */
 html.theme-ready body { transition: background-color 0.35s, color 0.35s; }
