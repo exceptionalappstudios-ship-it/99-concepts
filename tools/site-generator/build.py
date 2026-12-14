@@ -160,8 +160,33 @@ CLIENTS = [
   ("bk-holidays.webp", "BK Holidays"),
   ("and51.webp", "AND 51 — Nadiad&rsquo;s Famous Live Puff"),
 ]
-def logo_cloud():
-    return "\n".join(f'        <figure class="logo-card"><img src="/assets/img/clients/{f}" alt="{n} logo" width="160" height="160" loading="lazy" decoding="async"></figure>' for f, n in CLIENTS)
+# (file, width) of the greyscale logo cut-outs used in the scrolling strip, same order as CLIENTS
+CLIENT_MONO = [("hv-balaji-tech-mono.webp", 96), ("gac-adani-mono.webp", 365), ("hv-engineering-mono.webp", 117),
+               ("bk-holidays-mono.webp", 116), ("and51-mono.webp", 96)]
+def logo_strip():
+    """Scrolling row of greyscale client logos. Decorative: the names are in the paragraph below it."""
+    imgs = "".join(f'<img src="/assets/img/clients/{f}" alt="" width="{w}" height="96" loading="lazy" decoding="async">' for f, w in CLIENT_MONO) * 2
+    return f'    <div class="logo-strip" data-reveal aria-hidden="true"><div class="marquee"><div class="marquee-track">{imgs}</div><div class="marquee-track">{imgs}</div></div></div>'
+
+# Services showcase tiles: (column, css modifier, link, image, width, height, title).
+# The artwork in assets/img/services/ is placeholder; swap in real project images with the same names.
+WORK_TILES = [
+  (0, "light", "/services/#branding", "branding.svg", 800, 800, "Branding"),
+  (0, "dark", "/services/#web", "ecommerce.svg", 800, 720, "E-commerce"),
+  (1, "dark", "/services/#web", "websites.svg", 800, 1000, "Websites"),
+  (1, "light", "/services/#digital-marketing", "seo.svg", 800, 560, "SEO"),
+  (2, "light", "/services/#digital-marketing", "social.svg", 800, 900, "Social media"),
+  (2, "dark", "/services/#digital-marketing", "ads.svg", 800, 640, "Google &amp; Meta Ads"),
+]
+def work_grid():
+    arrow = '<svg class="work-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    cols = []
+    for c in range(3):
+        tiles = "\n".join(f'        <a class="work-tile work-tile--{m}" href="{h}"><img src="/assets/img/services/{f}" alt="" width="{w}" height="{ht}" loading="lazy" decoding="async"><span class="work-title">{t}</span>{arrow}</a>'
+                          for col, m, h, f, w, ht, t in WORK_TILES if col == c)
+        cols.append(f'      <div class="work-col">\n{tiles}\n      </div>')
+    return ('    <h3 class="display work-head" data-reveal>Across every <span class="serif text-yellow">touchpoint</span>.</h3>\n'
+            '    <div class="work-grid" data-reveal>\n' + "\n".join(cols) + '\n    </div>')
 
 def clients_section(eyebrow_num="05"):
     names = ", ".join(f"<b>{n.split(' —')[0]}</b>" for _, n in CLIENTS)
@@ -169,9 +194,7 @@ def clients_section(eyebrow_num="05"):
   <div class="wrap">
     <span class="eyebrow" data-reveal><span class="num">{eyebrow_num}</span><span class="bar"></span>Our clients</span>
     <h2 class="display h-lg" id="clients-title" data-reveal>Trusted by businesses<br>that want to <span class="serif text-yellow">grow</span>.</h2>
-    <div class="logo-cloud" data-reveal>
-{logo_cloud()}
-    </div>
+{logo_strip()}
     <p class="client-names" data-reveal>Proud to work with {names}.</p>
   </div>
 </section>'''
@@ -248,6 +271,7 @@ home = head(HOME_T, HOME_D, "/", page_graph("/", HOME_T, HOME_D, faq=FAQ_HOME)) 
     <div class="svc-grid">
       {svc_cards()}
     </div>
+{work_grid()}
   </div>
 </section>
 
