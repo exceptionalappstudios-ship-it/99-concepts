@@ -35,8 +35,6 @@ I = {
  'eye': '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>',
 }
 
-PHONE_DISPLAY = "+91 98980 20939"
-PHONE_TEL = "+919898020939"
 WA = "https://wa.me/919898020939"
 EMAIL = "info@99concepts.in"
 FB = "https://www.facebook.com/99concepts.in"
@@ -83,7 +81,6 @@ def org_node():
         "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/icon-512.png", "width": 512, "height": 512},
         "image": OG_IMG,
         "email": EMAIL,
-        "telephone": PHONE_TEL,
         "address": {"@type": "PostalAddress", "streetAddress": "Alkapuri", "addressLocality": "Vadodara",
                     "addressRegion": "Gujarat", "addressCountry": "IN"},
         "areaServed": AREA_SERVED,
@@ -91,7 +88,7 @@ def org_node():
         "knowsAbout": ["Branding", "Brand identity", "Logo design", "Website design", "Web development", "Web applications",
                        "E-commerce websites", "Search engine optimisation", "Local SEO", "Google Business Profile",
                        "Google Ads", "Meta Ads", "Social media marketing", "Marketing strategy"],
-        "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE_TEL, "email": EMAIL, "areaServed": "IN"}],
+        "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "areaServed": "IN"}],
         "sameAs": [FB, IG],
     }
 
@@ -180,7 +177,6 @@ def header(active):
     <a class="logo" href="/" aria-label="99 Concepts, The Branding Solution Hub: home">{logo_inner()}</a>
     <nav class="nav" aria-label="Primary">{links}</nav>
     <div class="header-cta">
-      <a class="tel" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
       <a class="btn btn--light btn--sm" href="/contact/">Book a Free Call<span class="ico">{ARROW}</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -191,7 +187,6 @@ def header(active):
   <div class="mm-foot">
     <a class="btn btn--primary" href="/contact/">Book a Free Call<span class="ico">{ARROW}</span></a>
     <a href="mailto:{EMAIL}">{EMAIL}</a>
-    <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
   </div>
 </div>
 '''
@@ -254,7 +249,6 @@ def footer():
         <h2 class="foot-h">Let&rsquo;s Talk</h2>
         <ul>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
           <li><span class="text-muted">Alkapuri, Vadodara,<br>Gujarat, India</span></li>
         </ul>
       </div>

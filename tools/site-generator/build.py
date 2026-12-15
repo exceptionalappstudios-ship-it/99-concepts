@@ -17,7 +17,7 @@ FAQ_HOME = [
   ("What does 99 Concepts do?",
    'We&rsquo;re a creative agency in Vadodara, Gujarat. We help businesses grow online with branding, websites and web apps, and digital marketing, including SEO, Google Ads, Meta Ads and social media. <a href="/services/">See all our services</a>.'),
   ("Where is 99 Concepts located?",
-   f'Our office is in Alkapuri, Vadodara, Gujarat. You can call us on <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>, email <a href="mailto:{EMAIL}">{EMAIL}</a> or message us on WhatsApp.'),
+   f'Our office is in Alkapuri, Vadodara, Gujarat. You can email <a href="mailto:{EMAIL}">{EMAIL}</a> or message us on WhatsApp.'),
   ("Can you help my business show up on Google?",
    'Yes. We improve your website so it ranks higher in Google search (SEO), set up and manage your Google Business Profile so you appear on Google Maps and in &ldquo;near me&rdquo; searches (local SEO), and run Google Ads when you want to be seen straight away.'),
   ("Do you build web apps as well as websites?",
@@ -25,7 +25,7 @@ FAQ_HOME = [
   ("I&rsquo;m not sure which service I need. Can you help?",
    'Yes. Tell us what you want to achieve and we&rsquo;ll suggest the right mix. You don&rsquo;t need to know the answer before you talk to us.'),
   ("Can I meet your team in person in Vadodara?",
-   'Yes. Our office is in Alkapuri, Vadodara. Call or WhatsApp us to set a time, and we&rsquo;ll sit down with you to talk through your business and goals.'),
+   'Yes. Our office is in Alkapuri, Vadodara. Message us on WhatsApp or email us to set a time, and we&rsquo;ll sit down with you to talk through your business and goals.'),
   ("How do I get started?",
    'Book a free call or send us a message through our <a href="/contact/">contact form</a>. We&rsquo;ll get back to you within one business day. From there we follow four steps: discover, strategise, create and grow.'),
 ]
@@ -80,12 +80,11 @@ def local_section(num):
     <div>
       <span class="eyebrow" data-reveal><span class="num">{num}</span><span class="bar"></span>Local team</span>
       <h2 class="display h-lg" id="local-title" data-reveal>Based in <span class="serif text-yellow">Vadodara</span>.<br>Here when you need us.</h2>
-      <p class="lead split-lead" data-reveal>Our team works from Alkapuri, Vadodara. Meet us in person, call or message us on WhatsApp, whichever is easiest for you.</p>
+      <p class="lead split-lead" data-reveal>Our team works from Alkapuri, Vadodara. Meet us in person, email us or message us on WhatsApp, whichever is easiest for you.</p>
       <div class="chip-cloud local-links" data-reveal>{links}</div>
     </div>
     <div class="contact-cards" data-reveal>
       <a class="c-card" href="{MAPS}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['pin']}</span><span><small>Visit Us</small><strong>Alkapuri, Vadodara, Gujarat</strong></span></a>
-      <a class="c-card" href="tel:{PHONE_TEL}"><span class="c-ico">{I['phone']}</span><span><small>Call Us</small><strong>{PHONE_DISPLAY}</strong></span></a>
       <a class="c-card" href="{WA}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['whatsapp']}</span><span><small>WhatsApp</small><strong>Chat with our team</strong></span></a>
       <a class="c-card" href="mailto:{EMAIL}"><span class="c-ico">{I['mail']}</span><span><small>Email Us</small><strong>{EMAIL}</strong></span></a>
     </div>
@@ -541,7 +540,7 @@ SERV_CHOICES = ["SEO", "Google Ads", "Meta Ads", "Social Media", "Website", "Web
 choices = "".join(f'<label class="choice"><input type="checkbox" name="services" value="{s}"><span>{s}</span></label>' for s in SERV_CHOICES)
 
 CONTACT_T = "Contact 99 Concepts | Book a Free Call | Vadodara, Gujarat"
-CONTACT_D = f"Tell us about your business and goals. Call {PHONE_DISPLAY}, email {EMAIL} or visit us in Alkapuri, Vadodara. We reply within one business day."
+CONTACT_D = f"Tell us about your business and goals. Email {EMAIL}, message us on WhatsApp or visit us in Alkapuri, Vadodara. We reply within one business day."
 contact = head(CONTACT_T, CONTACT_D, "/contact/", page_graph("/contact/", CONTACT_T, CONTACT_D, ptype="ContactPage", crumb="Contact")) + header("contact") + f'''<main id="main">
 <section class="page-hero">
   <div class="wrap">
@@ -552,7 +551,6 @@ contact = head(CONTACT_T, CONTACT_D, "/contact/", page_graph("/contact/", CONTAC
         <p class="lead" data-reveal>Have a project in mind? Tell us a little about your business and what you want to achieve. We&rsquo;ll get back to you within one business day.</p>
         <div class="contact-cards" data-reveal>
           <a class="c-card" href="mailto:{EMAIL}"><span class="c-ico">{I['mail']}</span><span><small>Email Us</small><strong>{EMAIL}</strong></span></a>
-          <a class="c-card" href="tel:{PHONE_TEL}"><span class="c-ico">{I['phone']}</span><span><small>Call Us</small><strong>{PHONE_DISPLAY}</strong></span></a>
           <a class="c-card" href="{WA}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['whatsapp']}</span><span><small>WhatsApp</small><strong>Chat with our team</strong></span></a>
           <a class="c-card" href="{MAPS}" target="_blank" rel="noopener noreferrer"><span class="c-ico">{I['pin']}</span><span><small>Visit Us</small><strong>Alkapuri, Vadodara, Gujarat</strong></span></a>
         </div>
@@ -671,10 +669,9 @@ write("llms.txt", f'''# 99 Concepts
 > 99 Concepts is a creative agency in Alkapuri, Vadodara, Gujarat, India. It helps businesses grow online with branding, websites and web apps, and digital marketing (SEO, local SEO, Google Ads, Meta Ads and social media).
 
 ## Service area
-Based in Alkapuri, Vadodara, Gujarat, India. Meetings in person at the Vadodara office, or by phone and WhatsApp.
+Based in Alkapuri, Vadodara, Gujarat, India. Meetings in person at the Vadodara office, or by WhatsApp and email.
 
 ## Contact
-- Phone: {PHONE_DISPLAY}
 - Email: {EMAIL}
 - WhatsApp: {WA}
 - Location: Alkapuri, Vadodara, Gujarat, India
@@ -690,7 +687,7 @@ Based in Alkapuri, Vadodara, Gujarat, India. Meetings in person at the Vadodara 
 - [Home]({SITE}/): overview, services, how we work, clients, FAQ
 - [Services]({SITE}/services/): every service in detail, with FAQ
 - [About]({SITE}/about/): who we are and what we value
-- [Contact]({SITE}/contact/): enquiry form, phone, email, WhatsApp and location
+- [Contact]({SITE}/contact/): enquiry form, email, WhatsApp and location
 
 ## Frequently asked questions
 {chr(10).join(f"### {plain(q)}{chr(10)}{plain(a)}{chr(10)}" for q, a in FAQ_HOME + FAQ_SERVICES)}

@@ -272,7 +272,7 @@
           form.reset();
         }).catch(function () {
           status.className = "form-status is-err";
-          status.textContent = "Something went wrong sending your message. Please email info@99concepts.in or call +91 98980 20939.";
+          status.textContent = "Something went wrong sending your message. Please email info@99concepts.in or message us on WhatsApp.";
         }).then(function () { btn.disabled = false; });
         return;
       }
