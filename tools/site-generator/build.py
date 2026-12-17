@@ -158,6 +158,7 @@ CLIENTS = [
   ("hv-engineering.webp", "HV Engineering"),
   ("bk-holidays.webp", "BK Holidays"),
   ("and51.webp", "AND 51 — Nadiad&rsquo;s Famous Live Puff"),
+  ("persistent-hi-tech-casting.webp", "Persistent Hi-Tech Casting Pvt Ltd"),
 ]
 def logo_cloud():
     return "\n".join(f'        <figure class="logo-card"><img src="/assets/img/clients/{f}" alt="{n} logo" width="160" height="160" loading="lazy" decoding="async"></figure>' for f, n in CLIENTS)
