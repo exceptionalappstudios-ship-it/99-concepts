@@ -971,15 +971,20 @@ body::before {
   z-index: -1;
 }
 .logo-cloud {
+  --card: clamp(96px, 10vw, 148px);
+  --gap: clamp(14px, 1.8vw, 24px);
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: clamp(14px, 1.8vw, 24px);
+  gap: var(--gap);
+  /* at most 7 logos per row */
+  max-width: calc(7 * var(--card) + 6 * var(--gap) + 2px);
+  margin-inline: auto;
   margin-top: clamp(40px, 5vw, 64px);
 }
 .logo-card {
   --r: 0deg;
-  width: clamp(120px, 11vw, 156px);
+  width: var(--card);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -997,6 +1002,13 @@ body::before {
 .logo-card:nth-child(4) { --r: 7deg; margin-top: 40px; }
 .logo-card:nth-child(5) { --r: -6deg; }
 .logo-card:nth-child(6) { --r: 4deg; margin-top: 40px; }
+.logo-card:nth-child(7) { --r: -5deg; }
+.logo-card:nth-child(8) { --r: 6deg; margin-top: 40px; }
+.logo-card:nth-child(9) { --r: -4deg; }
+.logo-card:nth-child(10) { --r: 5deg; margin-top: 40px; }
+.logo-card:nth-child(11) { --r: -6deg; }
+.logo-card:nth-child(12) { --r: 4deg; margin-top: 40px; }
+.logo-card:nth-child(13) { --r: -3deg; }
 .logo-card:hover { transform: rotate(0deg) scale(1.06); }
 .logo-card { position: relative; overflow: hidden; }
 .logo-card img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }

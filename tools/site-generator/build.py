@@ -153,18 +153,31 @@ def steps(data):
       </div>''' for n, t, p in data)
 
 CLIENTS = [
-  ("hv-balaji-tech.webp", "HV Balaji Tech India Pvt Ltd"),
-  ("gac-adani.webp", "GAC Adani"),
-  ("hv-engineering.webp", "HV Engineering"),
-  ("bk-holidays.webp", "BK Holidays"),
-  ("and51.webp", "AND 51 — Nadiad&rsquo;s Famous Live Puff"),
-  ("persistent-hi-tech-casting.webp", "Persistent Hi-Tech Casting Pvt Ltd"),
+  # (logo file, name, website or "" for none)
+  ("hv-balaji-tech.webp", "HV Balaji Tech India Pvt Ltd", "https://hvbalajitech.com/"),
+  ("gac-adani.webp", "GAC Adani", "https://gacadani.com/"),
+  ("hv-engineering.webp", "HV Engineering", "https://www.hvengineering.in/"),
+  ("bk-holidays.webp", "BK Holidays", ""),
+  ("and51.webp", "AND 51 — Nadiad&rsquo;s Famous Live Puff", ""),
+  ("persistent-hi-tech-casting.webp", "Persistent Hi-Tech Casting Pvt Ltd", "https://persistentcasting.com/"),
+  ("3es-accountants.webp", "3E&rsquo;s Accountants", "https://3esaccountants.co.uk/"),
+  ("ae-foods.webp", "AE Foods", ""),
+  ("bespoke-group.webp", "Bespoke Group LLC", "https://www.globalagco.com/"),
+  ("diya-tours.webp", "Diya Tours &amp; Immigration Hub", "https://diyatours.in/"),
+  ("go-widr.webp", "Go Widr", ""),
+  ("harisons-mobile.webp", "Harisons Mobile &amp; Accessories", ""),
+  ("instavisa.webp", "InstaVisa", "https://www.instavisacc.com/"),
 ]
 def logo_cloud():
-    return "\n".join(f'        <figure class="logo-card"><img src="/assets/img/clients/{f}" alt="{n} logo" width="160" height="160" loading="lazy" decoding="async"></figure>' for f, n in CLIENTS)
+    def card(f, n, url):
+        img = f'<img src="/assets/img/clients/{f}" alt="{n} logo" width="160" height="160" loading="lazy" decoding="async">'
+        if url:
+            return f'        <a class="logo-card" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{n} website (opens in a new tab)">{img}</a>'
+        return f'        <figure class="logo-card">{img}</figure>'
+    return "\n".join(card(*c) for c in CLIENTS)
 
 def clients_section(eyebrow_num="05"):
-    names = ", ".join(f"<b>{n.split(' —')[0]}</b>" for _, n in CLIENTS)
+    names = ", ".join(f"<b>{n.split(' —')[0]}</b>" for _, n, _u in CLIENTS)
     return f'''<section class="section clients" id="clients" aria-labelledby="clients-title">
   <div class="wrap">
     <span class="eyebrow" data-reveal><span class="num">{eyebrow_num}</span><span class="bar"></span>Our clients</span>
