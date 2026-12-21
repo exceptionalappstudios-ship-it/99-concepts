@@ -159,7 +159,7 @@ CLIENTS = [
   ("hv-engineering.webp", "HV Engineering", "https://www.hvengineering.in/"),
   ("bk-holidays.webp", "BK Holidays", ""),
   ("and51.webp", "AND 51 — Nadiad&rsquo;s Famous Live Puff", ""),
-  ("persistent-hi-tech-casting.webp", "Persistent Hi-Tech Casting Pvt Ltd", ""),
+  ("persistent-hi-tech-casting.webp", "Persistent Hi-Tech Casting Pvt Ltd", "https://persistentcasting.com/"),
 ]
 def logo_cloud():
     def card(f, n, url):
