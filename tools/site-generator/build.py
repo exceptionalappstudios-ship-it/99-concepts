@@ -166,6 +166,7 @@ CLIENTS = [
   ("diya-tours.webp", "Diya Tours &amp; Immigration Hub", "https://diyatours.in/"),
   ("go-widr.webp", "Go Widr", ""),
   ("harisons-mobile.webp", "Harisons Mobile &amp; Accessories", ""),
+  ("instavisa.webp", "InstaVisa", "https://www.instavisacc.com/"),
 ]
 def logo_cloud():
     def card(f, n, url):

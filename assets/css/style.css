@@ -977,8 +977,8 @@ body::before {
   justify-content: center;
   flex-wrap: wrap;
   gap: var(--gap);
-  /* at most 6 logos per row */
-  max-width: calc(6 * var(--card) + 5 * var(--gap) + 2px);
+  /* at most 7 logos per row */
+  max-width: calc(7 * var(--card) + 6 * var(--gap) + 2px);
   margin-inline: auto;
   margin-top: clamp(40px, 5vw, 64px);
 }
@@ -1008,6 +1008,7 @@ body::before {
 .logo-card:nth-child(10) { --r: 5deg; margin-top: 40px; }
 .logo-card:nth-child(11) { --r: -6deg; }
 .logo-card:nth-child(12) { --r: 4deg; margin-top: 40px; }
+.logo-card:nth-child(13) { --r: -3deg; }
 .logo-card:hover { transform: rotate(0deg) scale(1.06); }
 .logo-card { position: relative; overflow: hidden; }
 .logo-card img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
