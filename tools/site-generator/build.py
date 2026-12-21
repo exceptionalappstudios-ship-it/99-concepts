@@ -156,7 +156,7 @@ CLIENTS = [
   # (logo file, name, website or "" for none)
   ("hv-balaji-tech.webp", "HV Balaji Tech India Pvt Ltd", "https://hvbalajitech.com/"),
   ("gac-adani.webp", "GAC Adani", "https://gacadani.com/"),
-  ("hv-engineering.webp", "HV Engineering", ""),
+  ("hv-engineering.webp", "HV Engineering", "https://www.hvengineering.in/"),
   ("bk-holidays.webp", "BK Holidays", ""),
   ("and51.webp", "AND 51 — Nadiad&rsquo;s Famous Live Puff", ""),
   ("persistent-hi-tech-casting.webp", "Persistent Hi-Tech Casting Pvt Ltd", ""),
