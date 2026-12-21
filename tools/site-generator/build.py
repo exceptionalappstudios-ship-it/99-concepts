@@ -163,6 +163,7 @@ CLIENTS = [
   ("3es-accountants.webp", "3E&rsquo;s Accountants", "https://3esaccountants.co.uk/"),
   ("ae-foods.webp", "AE Foods", ""),
   ("bespoke-group.webp", "Bespoke Group LLC", "https://www.globalagco.com/"),
+  ("diya-tours.webp", "Diya Tours &amp; Immigration Hub", "https://diyatours.in/"),
 ]
 def logo_cloud():
     def card(f, n, url):
