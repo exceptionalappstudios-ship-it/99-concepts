@@ -979,7 +979,7 @@ body::before {
 }
 .logo-card {
   --r: 0deg;
-  width: clamp(120px, 11vw, 156px);
+  width: clamp(110px, 9.5vw, 140px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -997,6 +997,7 @@ body::before {
 .logo-card:nth-child(4) { --r: 7deg; margin-top: 40px; }
 .logo-card:nth-child(5) { --r: -6deg; }
 .logo-card:nth-child(6) { --r: 4deg; margin-top: 40px; }
+.logo-card:nth-child(7) { --r: -5deg; }
 .logo-card:hover { transform: rotate(0deg) scale(1.06); }
 .logo-card { position: relative; overflow: hidden; }
 .logo-card img { position: absolute; inset: 14%; width: 72%; height: 72%; object-fit: contain; }
